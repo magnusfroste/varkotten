@@ -1,0 +1,11 @@
+{
+  "name": "Var är Kotten? – över, under, bakom",
+  "short_name": "Var är Kotten?",
+  "lang": "sv",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f1e4",
+  "theme_color": "#2f7a5b",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

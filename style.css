@@ -1,0 +1,157 @@
+/* Var är Kotten? Built on Skolappar's starter. iPad first; everything scales with the screen. */
+:root {
+  --bg: #f4f1e4;
+  --ink: #1f2a24;
+  --brand: #2f7a5b;
+  --brand-dark: #1d5640;
+  --right: #1f8a4f;
+  --card: #ffffff;
+  --unit: clamp(14px, 2.4vmin, 24px);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--unit);
+  color: var(--ink);
+  background: var(--bg);
+  /* touch: no double-tap zoom, no pull-to-refresh, no accidental text selection */
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+.app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--unit) * 0.6);
+  padding: calc(var(--unit) * 0.6 + env(safe-area-inset-top)) calc(var(--unit) + env(safe-area-inset-right))
+           calc(var(--unit) * 0.8 + env(safe-area-inset-bottom)) calc(var(--unit) + env(safe-area-inset-left));
+  max-width: 1200px;
+  margin: 0 auto;
+}
+/* Kotten, Skolappar's home button, floats in the top left corner: the bar starts to the right of it,
+   88 px from the safe edge (the app's own padding counts; Kotten needs 80), so nothing ends up under Kotten. */
+.bar { display: flex; align-items: center; justify-content: flex-end; gap: var(--unit); min-height: 64px; padding-left: max(0px, calc(88px - var(--unit))); }
+.progress { flex: 1; display: flex; justify-content: center; gap: 0.6em; }
+.pip { width: 1.3em; height: 1.3em; border-radius: 50%; border: 0.18em solid var(--brand); background: #fff; transition: background 0.3s; }
+.pip.full { background: var(--brand); box-shadow: inset 0 0 0 0.18em #fff; }
+
+.screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--unit); text-align: center; min-height: 0; }
+.screen[hidden] { display: none; }
+/* the start screen grows with "För vuxna" opened: it scrolls, and stays centred while it fits */
+#start { overflow-y: auto; justify-content: safe center; padding-bottom: var(--unit); }
+.hero { width: min(36vmin, 240px); height: auto; flex: none; }
+h1 { margin: 0; font-size: 2.4em; line-height: 1.1; color: var(--brand-dark); }
+.lead { margin: 0; font-size: 1.2em; max-width: 24em; }
+.stars { margin: 0; font-size: 2em; min-height: 1.2em; color: #c98a00; letter-spacing: 0.1em; }
+
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 0.2em solid var(--brand); outline-offset: 0.15em; }
+.primary {
+  min-height: 96px; min-width: 96px; width: 3.2em; height: 3.2em; padding: 0; border-radius: 50%;
+  font-size: 2.6em; line-height: 1; font-weight: 700; color: #fff; background: var(--brand);
+  box-shadow: 0 0.12em 0 var(--brand-dark);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+.primary:active { transform: translateY(0.08em); box-shadow: 0 0.04em 0 var(--brand-dark); }
+.icon-button { width: 60px; height: 60px; flex: none; border-radius: 50%; font-size: 1.5em; background: var(--card); box-shadow: 0 2px 6px rgb(0 0 0 / 0.15); }
+.speak { width: 72px; height: 72px; font-size: 1.8em; }
+
+/* the task: the spoken question (text for the adult) and the play area */
+#task { justify-content: flex-start; gap: calc(var(--unit) * 0.6); }
+.question { display: flex; align-items: center; justify-content: center; gap: var(--unit); width: 100%; }
+.prompt { margin: 0; font-size: 1.25em; font-weight: 650; max-width: 22em; text-align: left; }
+.kluring .prompt::before { content: '★ '; color: #c98a00; }
+
+.stage { position: relative; flex: 1; width: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.stage.find { display: grid; grid-template-columns: repeat(var(--cols, 2), var(--card, 200px)); gap: var(--gap, 12px); justify-content: center; align-content: center; }
+.card {
+  position: relative; width: var(--card, 200px); aspect-ratio: 4 / 3; padding: 0; border-radius: 18px; overflow: hidden;
+  background: var(--card); box-shadow: 0 0.25em 0 #cfc7ad, 0 0 0 4px #fff;
+}
+.card:active { transform: translateY(2px); }
+.scene-svg { display: block; width: 100%; height: 100%; }
+.mark { position: absolute; right: 6px; top: 6px; width: 2.2em; height: 2.2em; border-radius: 50%; display: none; place-items: center; font-size: 1.1em; font-weight: 800; }
+/* right and wrong are never colour alone: a ✓ and a fading card with ↺ */
+.card.right { box-shadow: 0 0 0 6px var(--right); }
+.card.right .mark { display: grid; background: var(--right); color: #fff; }
+.card.right .mark::before { content: '✓'; }
+.card.tried { opacity: 0.45; filter: grayscale(0.6); }
+.card.tried .mark { display: grid; background: #fff; color: #6b6355; }
+.card.tried .mark::before { content: '↺'; }
+.wrong { animation: wiggle 0.25s ease-in-out 2; }
+/* after two tries Kotten shows the answer (Kotten says so): a pulsing ring and a pointing hand – no second
+   Kotten in the picture, which would itself be in some place */
+.show { box-shadow: 0 0 0 6px #f0b400; animation: pulse 1s ease-in-out infinite; z-index: 2; }
+.card.show::after {
+  content: '👆'; position: absolute; right: 3%; bottom: 3%; width: 1.9em; height: 1.9em; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.4em; background: #fff; box-shadow: 0 0 0 3px #f0b400;
+}
+
+/* Kluring: an arrow shows which way right (or left) is, after a try */
+.arrow { position: absolute; left: 50%; top: 50%; width: 30%; max-width: 220px; aspect-ratio: 2 / 1; transform: translate(-50%, -50%); display: none; pointer-events: none; z-index: 3; }
+.arrow[data-way] { display: block; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cpath d='M10 35h110V8l72 42-72 42V65H10z' fill='%23f0b400' stroke='%233d2b1f' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.arrow[data-way="left"] { transform: translate(-50%, -50%) scaleX(-1); }
+
+/* put the ball: one scene and a tray */
+.stage.put { flex-direction: column; gap: var(--gap, 12px); }
+.stage.put.wide { flex-direction: row; }
+.scene { position: relative; width: var(--scene, 300px); aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; box-shadow: 0 0.25em 0 #cfc7ad, 0 0 0 4px #fff; flex: none; }
+.spot {
+  position: absolute; width: 20%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; padding: 0;
+  background: rgb(255 255 255 / 0.35); border: 4px dashed var(--brand); animation: breathe 2.4s ease-in-out infinite;
+}
+.spot.right { background: transparent; border: 5px solid var(--right); animation: none; }
+.spot.right::before { content: '✓'; position: absolute; right: -8px; top: -8px; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--right); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.spot.wrong { background: transparent; }
+.spot.nudge { animation: wiggle 0.35s ease-in-out 2; }
+.spot.show { animation: pulse 1s ease-in-out infinite; border-style: solid; border-color: #f0b400; }
+.tray {
+  flex: none; display: flex; align-items: center; justify-content: center; gap: 4%;
+  width: var(--scene, 300px); height: var(--tray, 100px); border-radius: 18px; background: #e9e2c9;
+}
+.wide .tray { width: var(--tray, 100px); height: var(--scene, 300px); max-height: calc(var(--scene, 300px) * 0.75); flex-direction: column; }
+.helper { height: 80%; width: auto; max-width: 45%; }
+.wide .helper { width: 70%; height: auto; max-height: 45%; }
+.ball {
+  width: max(72px, calc(var(--tray, 100px) * 0.66)); aspect-ratio: 1; border-radius: 50%; flex: none; touch-action: none; cursor: grab;
+  border: 4px solid #3d2b1f; z-index: 5; position: relative;
+  background: radial-gradient(circle at 34% 30%, #fff8 0 9%, transparent 10%),
+              linear-gradient(170deg, #e8503a 0 42%, #ffd45c 42% 58%, #e8503a 58%);
+  box-shadow: 0 6px 0 rgb(0 0 0 / 0.15);
+  animation: bob 1.6s ease-in-out infinite;
+}
+.ball.dragging { cursor: grabbing; animation: none; transition: none; box-shadow: 0 14px 18px rgb(0 0 0 / 0.25); }
+.ball.gone { visibility: hidden; }
+
+.stage.hello .hello-kotten { height: min(60%, 320px); width: auto; animation: bob 1.6s ease-in-out infinite; }
+
+/* the end of a round */
+#done .hero { width: min(40vmin, 280px); animation: bob 1.4s ease-in-out infinite; }
+.reward { position: relative; width: 0; height: 0; flex: none; }
+.reward span { position: absolute; left: 0; top: 0; font-size: 2em; animation: burst 1.2s ease-out both; }
+
+@keyframes burst { from { transform: translate(-50%, 4em) scale(0.2); opacity: 0; } 30% { opacity: 1; } to { transform: translate(calc(-50% + var(--dx)), calc(4em + var(--dy))) scale(1); opacity: 1; } }
+@keyframes wiggle { 25% { transform: translateX(-6px) rotate(-1.5deg); } 75% { transform: translateX(6px) rotate(1.5deg); } }
+.spot.wrong, .spot.nudge { animation-name: wiggle-spot; }
+@keyframes wiggle-spot { 25% { transform: translate(calc(-50% - 6px), -50%); } 75% { transform: translate(calc(-50% + 6px), -50%); } }
+@keyframes pulse { 50% { box-shadow: 0 0 0 12px #f0b40088; } }
+@keyframes breathe { 50% { transform: scale(1.04); } }
+.spot { animation-name: breathe-spot; }
+@keyframes breathe-spot { 50% { transform: translate(-50%, -50%) scale(1.06); } }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* The start screen's adult part: quiet, closed until someone opens it */
+.adult { margin: 0.5rem auto 0; max-width: 40rem; text-align: left; background: #fff; border-radius: 14px; padding: 0.5rem 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); font-size: 0.95rem; line-height: 1.45; }
+.adult summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 0.5em; list-style: none; }
+.adult summary::-webkit-details-marker { display: none; }
+.adult summary::before { content: '▸'; transition: transform 0.2s; }
+.adult[open] summary::before { transform: rotate(90deg); }
+.adult p, .adult ul { margin: 0.5rem 0; }
+.adult #attribution { font-size: 0.8rem; opacity: 0.7; }
+.version { margin: 0; font-size: 0.8rem; opacity: 0.6; text-align: center; }

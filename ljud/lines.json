@@ -1,0 +1,190 @@
+[
+ {
+  "id": "hej",
+  "text": "Hej! Jag är Kotten. Jag gömmer mig. Kan du hitta mig?"
+ },
+ {
+  "id": "hitta-pa-bord",
+  "text": "Tryck på bilden där Kotten är på bordet."
+ },
+ {
+  "id": "hitta-under-bord",
+  "text": "Tryck på bilden där Kotten är under bordet."
+ },
+ {
+  "id": "hitta-over-bord",
+  "text": "Tryck på bilden där Kotten är över bordet."
+ },
+ {
+  "id": "hitta-bredvid-bord",
+  "text": "Tryck på bilden där Kotten är bredvid bordet."
+ },
+ {
+  "id": "hitta-framfor-bord",
+  "text": "Tryck på bilden där Kotten är framför bordet."
+ },
+ {
+  "id": "hitta-i-lada",
+  "text": "Tryck på bilden där Kotten är i lådan."
+ },
+ {
+  "id": "hitta-bredvid-lada",
+  "text": "Tryck på bilden där Kotten är bredvid lådan."
+ },
+ {
+  "id": "hitta-bakom-lada",
+  "text": "Tryck på bilden där Kotten är bakom lådan."
+ },
+ {
+  "id": "hitta-framfor-lada",
+  "text": "Tryck på bilden där Kotten är framför lådan."
+ },
+ {
+  "id": "hitta-i-trad",
+  "text": "Tryck på bilden där Kotten är i trädet."
+ },
+ {
+  "id": "hitta-under-trad",
+  "text": "Tryck på bilden där Kotten är under trädet."
+ },
+ {
+  "id": "hitta-bakom-trad",
+  "text": "Tryck på bilden där Kotten är bakom trädet."
+ },
+ {
+  "id": "hitta-bredvid-trad",
+  "text": "Tryck på bilden där Kotten är bredvid trädet."
+ },
+ {
+  "id": "hitta-pa-sang",
+  "text": "Tryck på bilden där Kotten är på sängen."
+ },
+ {
+  "id": "hitta-under-sang",
+  "text": "Tryck på bilden där Kotten är under sängen."
+ },
+ {
+  "id": "hitta-i-bil",
+  "text": "Tryck på bilden där Kotten är i bilen."
+ },
+ {
+  "id": "hitta-bredvid-bil",
+  "text": "Tryck på bilden där Kotten är bredvid bilen."
+ },
+ {
+  "id": "hitta-mellan-lador",
+  "text": "Tryck på bilden där Kotten är mellan lådorna."
+ },
+ {
+  "id": "hitta-mellan-tradn",
+  "text": "Tryck på bilden där Kotten är mellan träden."
+ },
+ {
+  "id": "kluring-hoger",
+  "text": "Kluring! Tryck på bilden där Kotten är till höger om trädet."
+ },
+ {
+  "id": "kluring-vanster",
+  "text": "Kluring! Tryck på bilden där Kotten är till vänster om trädet."
+ },
+ {
+  "id": "din-tur",
+  "text": "Nu är det din tur! Kotten ger dig bollen."
+ },
+ {
+  "id": "boll-under-bord",
+  "text": "Lägg bollen under bordet!"
+ },
+ {
+  "id": "boll-pa-bord",
+  "text": "Lägg bollen på bordet!"
+ },
+ {
+  "id": "boll-i-lada",
+  "text": "Lägg bollen i lådan!"
+ },
+ {
+  "id": "boll-bredvid-lada",
+  "text": "Lägg bollen bredvid lådan!"
+ },
+ {
+  "id": "boll-framfor-lada",
+  "text": "Lägg bollen framför lådan!"
+ },
+ {
+  "id": "boll-pa-sang",
+  "text": "Lägg bollen på sängen!"
+ },
+ {
+  "id": "boll-under-sang",
+  "text": "Lägg bollen under sängen!"
+ },
+ {
+  "id": "boll-mellan-lador",
+  "text": "Lägg bollen mellan lådorna!"
+ },
+ {
+  "id": "nastan-pa",
+  "text": "Nästan! På – det sitter ovanpå och nuddar."
+ },
+ {
+  "id": "nastan-under",
+  "text": "Nästan! Under – det är längre ner, nedanför."
+ },
+ {
+  "id": "nastan-over",
+  "text": "Nästan! Över – det är högt upp i luften, ovanför."
+ },
+ {
+  "id": "nastan-i",
+  "text": "Nästan! I – det är inuti."
+ },
+ {
+  "id": "nastan-bakom",
+  "text": "Nästan! Bakom – det gömmer sig, vi ser bara lite."
+ },
+ {
+  "id": "nastan-framfor",
+  "text": "Nästan! Framför – det är närmast dig."
+ },
+ {
+  "id": "nastan-bredvid",
+  "text": "Nästan! Bredvid – det är vid sidan om."
+ },
+ {
+  "id": "nastan-mellan",
+  "text": "Nästan! Mellan – det är i mitten, mellan två saker."
+ },
+ {
+  "id": "nastan-hoger",
+  "text": "Nästan! Höger är åt det här hållet. Titta på pilen."
+ },
+ {
+  "id": "nastan-vanster",
+  "text": "Nästan! Vänster är åt det här hållet. Titta på pilen."
+ },
+ {
+  "id": "ratt-1",
+  "text": "Ja! Där är Kotten!"
+ },
+ {
+  "id": "ratt-2",
+  "text": "Rätt! Bra tittat!"
+ },
+ {
+  "id": "ratt-3",
+  "text": "Precis! Bra gjort!"
+ },
+ {
+  "id": "ratt-boll",
+  "text": "Ja! Där ligger bollen. Bra!"
+ },
+ {
+  "id": "visa",
+  "text": "Titta, här är det! Tryck här."
+ },
+ {
+  "id": "klart",
+  "text": "Bra jobbat! Vill du spela en gång till?"
+ }
+]

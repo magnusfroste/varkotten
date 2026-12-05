@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- On skolappar.org Kotten, Skolappar's home button, floats at the top left: the 80 × 80 px there stay
+       empty (style.css, .bar and #start). -->
+  <title>Var är Kotten? – över, under, bakom</title>
+  <meta name="description" content="Kotten gömmer sig! Barnet hittar Kotten på, under, bakom, bredvid och mellan – och lägger själv bollen där Kotten säger. Lägesord för förskolan, allt läses upp.">
+  <meta name="theme-color" content="#2f7a5b">
+  <!-- The revision: raise both with every change that goes live; the start screen shows them (app.js) -->
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="bar">
+      <div class="progress" id="progress" role="progressbar" aria-label="Hur långt du har kommit" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"></div>
+      <button class="icon-button" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start: Kotten waves, one big button, nothing to read first -->
+    <section class="screen" id="start">
+      <img class="hero" id="hero" src="bilder/kotten/hej.svg" alt="Kotten vinkar">
+      <h1 id="title">Var är Kotten?</h1>
+      <p class="lead">Över, under, bakom – hitta Kotten!</p>
+      <button class="primary" id="play" type="button" aria-label="Spela">▶</button>
+      <p class="stars" id="best" aria-live="polite"></p>
+      <details class="adult">
+        <summary>För vuxna</summary>
+        <p><b>Vad barnet övar:</b> lägesord och riktning – på, under, över, i, bakom, framför, bredvid och mellan, och för de äldsta som en kluring höger och vänster.</p>
+        <p><b>Läroplanen för förskolan (Lpfö 18):</b> utbildningen ska ge barnet förutsättningar att utveckla sin förmåga att urskilja, uttrycka, undersöka och använda matematiska begrepp och samband mellan begrepp – här läge, riktning och rum. Barnet lyssnar, tittar och svarar med handen, så det övar också att förstå talat språk.</p>
+        <p><b>Så går det till:</b> Kotten gömmer sig vid ett bord, en låda, ett träd, en säng eller en bil. Barnet hör ”Tryck på bilden där Kotten är under bordet” och trycker på rätt bild. Sedan är det barnets tur: ”Lägg bollen i lådan” – dra bollen dit eller tryck på platsen. En runda är fem uppgifter. Först två bilder att välja mellan, sedan tre och till sist fyra.</p>
+        <p><b>Prata om det tillsammans:</b></p>
+        <ul>
+          <li>Säg lägesordet med barnet: ”Var är Kotten?” – ”Under!” Låt barnet visa med handen eller kroppen.</li>
+          <li>Gör det på riktigt: göm ett gosedjur under, bakom eller i något hemma eller på avdelningen och låt barnet berätta var det är.</li>
+          <li>Byt roller: barnet gömmer och du letar och säger fel ibland – ”Är den på bordet?” – så att barnet får rätta dig.</li>
+        </ul>
+        <p>Allt läses upp. Fel kostar ingenting: barnet får en ledtråd och försöker igen, och efter två försök visar Kotten svaret. Ingen tid, inga poäng att förlora.</p>
+        <p>Inga konton, ingen reklam. Inget sparas utom hur långt barnet har kommit, och det stannar på den här enheten.</p>
+        <p id="attribution">Röst: OmniVoice (k2-fsa, CC BY-NC). Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved.</p>
+      </details>
+      <p class="version" id="version"></p>
+      <p class="version">Röst: OmniVoice · CC BY-NC</p>
+    </section>
+
+    <!-- A task: the question (spoken, with a button to hear it again) and the play area -->
+    <section class="screen" id="task" hidden>
+      <div class="question">
+        <button class="icon-button speak" id="speak" type="button" aria-label="Lyssna igen">🔈</button>
+        <p class="prompt" id="prompt"></p>
+      </div>
+      <div class="stage" id="stage"></div>
+    </section>
+
+    <!-- The end of a round: Kotten cheers, one way on -->
+    <section class="screen" id="done" hidden>
+      <div class="reward" id="reward" aria-hidden="true"></div>
+      <img class="hero" src="bilder/kotten/jublar.svg" alt="Kotten jublar">
+      <p class="stars" id="result"></p>
+      <button class="primary" id="again" type="button" aria-label="En gång till">↻</button>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
